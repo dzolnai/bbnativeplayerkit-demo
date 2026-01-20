@@ -170,7 +170,7 @@ struct MenuItem {
     var color2: UIColor
 }
 
-
+@MainActor
 protocol MenuCollectionViewControllerDelegate {
     func didSelectMenuItem( menuItem: MenuItem )
 }

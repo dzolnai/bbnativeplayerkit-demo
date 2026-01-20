@@ -167,7 +167,8 @@ Non pulvinar neque laoreet suspendisse interdum consectetur libero. Volutpat odi
     }
 }
 
-extension BBRendererUIViewController: BBNativePlayerViewDelegate {
+
+extension BBRendererUIViewController: @preconcurrency BBNativePlayerViewDelegate {
     func bbNativePlayerView(didTriggerApiReady playerView: BBNativePlayerView) {
         print("***** VIEWCONTROLLER TOP didTriggerApiReady")
         self.vastXml = self.vastXml.trimmingCharacters(in: .whitespacesAndNewlines)

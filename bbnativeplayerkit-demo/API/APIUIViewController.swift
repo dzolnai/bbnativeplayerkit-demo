@@ -324,7 +324,7 @@ class APIUIViewController: UIViewController, UIPickerViewDelegate, UIPickerViewD
 //MARK: - BBNativePlayerViewDelegate in extension
 
 //Implements BBNativePlayerViewDelegate to receive all API events and logs them in the DebugUITextView
-extension APIUIViewController: BBNativePlayerViewDelegate {
+extension APIUIViewController: @preconcurrency BBNativePlayerViewDelegate {
     
     func didSetupWithJsonUrl(url: String?) {
         addToEventDebug("Player API Delegate: didSetupWithJson")
@@ -437,5 +437,9 @@ extension APIUIViewController: BBNativePlayerViewDelegate {
     
     func bbNativePlayerView(didTriggerUIPanGesture playerView: BBNativePlayerView, translation: CGPoint) {
         print("***** didTriggerUIPangesture: translation = \(translation)")
+    }
+    
+    func bbNativePlayerView(playerView: BBNativePlayerView, didTriggerCustomStatistics ident: String, ev: String, aux: [String : String]) {
+        print("*** didTriggerCustomStatistics : \(ident), \(ev), \(aux)")
     }
 }
